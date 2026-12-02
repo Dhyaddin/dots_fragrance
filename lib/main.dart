@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:material_ui/src/text_theme.dart';
 
 void main() {
   runApp(const MyApp());
@@ -102,6 +101,24 @@ class _BottomNavBarState extends State<BottomNavBar> {
   }
 }
 
+final List<Map<String, String>> fragranceList = [
+  {
+    'name': 'Violet Hour',
+    'notes': 'Violet, cedar, musk',
+    'image': 'assets/images/2.jpg',
+  },
+  {
+    'name': 'Green Tea',
+    'notes': 'Tea leaf, fig, moss',
+    'image': 'assets/images/3.jpg',
+  },
+  {
+    'name': 'Amber Night',
+    'notes': 'Amber, vanilla, wood',
+    'image': 'assets/images/4.jpg',
+  },
+];
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -183,7 +200,7 @@ class HomeScreen extends StatelessWidget {
             const ScentTile(
               name: 'Amber Night',
               notes: 'Amber, vanilla, wood',
-              image: 'assets/images/4.jpg',
+              image: 'assets/images/4.jpg4',
             ),
           ],
         ),
