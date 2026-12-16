@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-
 import 'models/fragrance.dart';
 import 'models/fragrance_collection.dart';
 import 'navigation/app_routes.dart';

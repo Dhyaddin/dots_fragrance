@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../data/app_media.dart';
 import '../theme/app_theme.dart';
 
 class ProfileScreen extends StatelessWidget {
@@ -25,12 +26,17 @@ class ProfileScreen extends StatelessWidget {
                 const CircleAvatar(
                   radius: 35,
                   backgroundColor: AppColors.blush,
-                  child: Icon(Icons.person, size: 38, color: AppColors.text),
+                  foregroundImage: AssetImage(AppMedia.logo),
+                  child: Icon(Icons.person_outline, color: AppColors.text),
                 ),
                 const SizedBox(height: 12),
-                Text('Fragrance lover', style: AppStyles.headline3),
+                Text('Guest profile', style: AppStyles.headline3),
                 const SizedBox(height: 4),
-                Text('Welcome to DOt’s', style: AppStyles.body),
+                Text(
+                  'Explore DOt’s as a guest.',
+                  style: AppStyles.body,
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
           ),
@@ -39,7 +45,8 @@ class ProfileScreen extends StatelessWidget {
           Text('About DOt’s', style: AppStyles.headline3),
           const SizedBox(height: 8),
           Text(
-            'Discover fragrances and explore their scent notes.',
+            'DOt’s Fragrance is a Lab 3 app for exploring scent notes, '
+            'collections, and sample passes.',
             style: AppStyles.body,
           ),
         ],

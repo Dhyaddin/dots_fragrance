@@ -38,13 +38,12 @@ class FragranceDetailScreen extends StatelessWidget {
                   const SizedBox(height: 16),
                   ElevatedButton.icon(
                     onPressed: () {
-                      bagItems.value = [
-                        ...bagItems.value,
-                        {'name': name, 'notes': notes, 'image': image},
-                      ];
-                      ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('$name added to your bag')),
-                      );
+                      bag.add(fragrance);
+                      ScaffoldMessenger.of(context)
+                        ..hideCurrentSnackBar()
+                        ..showSnackBar(
+                          SnackBar(content: Text('$name added to your bag')),
+                        );
                     },
                     icon: const Icon(Icons.shopping_bag_outlined),
                     label: const Text('Add to bag'),

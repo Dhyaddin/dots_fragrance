@@ -9,60 +9,95 @@ class BagScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return SafeArea(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Padding(
+      child: ListenableBuilder(
+        listenable: bag,
+        builder: (context, child) {
+          final lines = bag.lines;
+          final count = bag.itemCount;
+          return ListView(
             padding: const EdgeInsets.all(20),
-            child: Text('My bag', style: AppStyles.headline1),
-          ),
-          Expanded(
-            child: ValueListenableBuilder<List<Map<String, String>>>(
-              valueListenable: bagItems,
-              builder: (context, items, child) {
-                if (items.isEmpty) {
-                  return const Center(child: Text('Your bag is empty.'));
-                }
+            children: [
+              Text('My bag', style: AppStyles.headline1),
+              const SizedBox(height: 8),
+              if (lines.isEmpty) ...[
+                Text('Your bag is empty.', style: AppStyles.headline3),
+                const SizedBox(height: 4),
+                const Text('Open a fragrance and tap Add to bag.'),
+              ] else ...[
+                Text(count == 1 ? '1 item' : '$count items'),
+                const SizedBox(height: 12),
+                for (final line in lines) _BagCard(line: line),
+              ],
+            ],
+          );
+        },
+      ),
+    );
+  }
+}
 
-                return ListView.builder(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  itemCount: items.length,
-                  itemBuilder: (context, index) {
-                    final item = items[index];
+class _BagCard extends StatelessWidget {
+  const _BagCard({required this.line});
 
-                    return Card(
-                      color: AppColors.card,
-                      child: ListTile(
-                        leading: ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: Image.asset(
-                            item['image']!,
-                            width: 50,
-                            height: 50,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        title: Text(item['name']!),
-                        subtitle: Text(item['notes']!),
-                        trailing: IconButton(
-                          icon: const Icon(Icons.delete_outline),
-                          tooltip: 'Remove from bag',
-                          onPressed: () {
-                            final updatedItems = List<Map<String, String>>.from(
-                              items,
-                            );
-                            updatedItems.removeAt(index);
-                            bagItems.value = updatedItems;
-                          },
-                        ),
-                      ),
-                    );
-                  },
-                );
-              },
+  final BagLine line;
+
+  @override
+  Widget build(BuildContext context) {
+    final (fragrance: fragrance, quantity: quantity) = line;
+    return Card(
+      color: AppColors.card,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    fragrance.image,
+                    width: 56,
+                    height: 56,
+                    fit: BoxFit.cover,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(fragrance.name, style: AppStyles.headline3),
+                      Text(fragrance.notes),
+                    ],
+                  ),
+                ),
+              ],
             ),
-          ),
-        ],
+            const SizedBox(height: 8),
+            Wrap(
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                IconButton(
+                  onPressed: () => bag.decrease(fragrance),
+                  tooltip: 'Decrease quantity of ${fragrance.name}',
+                  icon: const Icon(Icons.remove),
+                ),
+                Semantics(label: 'Quantity', child: Text('$quantity')),
+                IconButton(
+                  onPressed: () => bag.add(fragrance),
+                  tooltip: 'Increase quantity of ${fragrance.name}',
+                  icon: const Icon(Icons.add),
+                ),
+                TextButton(
+                  onPressed: () => bag.remove(fragrance),
+                  child: const Text('Remove'),
+                ),
+              ],
+            ),
+          ],
+        ),
       ),
     );
   }
